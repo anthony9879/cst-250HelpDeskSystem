@@ -7,7 +7,7 @@ import java.util.PriorityQueue;
 
 /**
  * The "brain" of the app. Holds every ticket and user, and does all the work.
- * Main only handles menus and input; it calls these methods to get things done.
+ * REST Controllers and Main call these methods to get things done.
  *
  * Data structures and what each one is for:
  *   allTickets   ArrayList      every ticket ever made, in submission order (used for linear search and sorting)
@@ -16,7 +16,7 @@ import java.util.PriorityQueue;
  *   users        HashMap        user ID -> user, for simulated login
  *
  * Any rule that gets broken (blank description, unknown ID, non-staff doing staff work)
- * throws an IllegalArgumentException with a message. Main catches it and prints the message.
+ * throws an IllegalArgumentException with a message.
  */
 public class HelpDeskSystem {
 
@@ -49,7 +49,9 @@ public class HelpDeskSystem {
     // ================= USERS =================
 
     public void addUser(User user) {
-        users.put(user.getUserID(), user);
+        if (user != null) {
+            users.put(user.getUserID(), user);
+        }
     }
 
     public User getUser(int userID) {
@@ -57,11 +59,15 @@ public class HelpDeskSystem {
         return users.get(userID);
     }
 
+    public HashMap<Integer, User> getAllUsers() {
+        return new HashMap<>(users);
+    }
+
     // ================= REQUESTER ACTIONS =================
 
     /**
      * Creates a new ticket and adds it to all three ticket structures.
-     * Returns the new ticket so Main can print the ID back to the user.
+     * Returns the new ticket so caller can process or save it.
      */
     public Ticket submitTicket(User requester, String category, String description, Priority priority) {
         // ----- Validation -----
@@ -95,6 +101,43 @@ public class HelpDeskSystem {
     }
 
     /**
+     * Synchronizes a ticket loaded from PostgreSQL into the in-memory structures.
+     */
+    public synchronized void loadExistingTicket(Ticket ticket) {
+        if (ticket == null) return;
+
+        // Remove old instance if updating
+        ticketsByID.put(ticket.getTicketID(), ticket);
+
+        // Update list
+        boolean existsInList = false;
+        for (int i = 0; i < allTickets.size(); i++) {
+            if (allTickets.get(i).getTicketID() == ticket.getTicketID()) {
+                allTickets.set(i, ticket);
+                existsInList = true;
+                break;
+            }
+        }
+        if (!existsInList) {
+            allTickets.add(ticket);
+        }
+
+        // Manage PriorityQueue: only OPEN tickets belong in openQueue
+        openQueue.removeIf(t -> t.getTicketID() == ticket.getTicketID());
+        if (ticket.getStatus() == Status.OPEN) {
+            openQueue.offer(ticket);
+        }
+
+        // Keep ID sequence aligned
+        if (ticket.getTicketID() >= nextTicketID) {
+            nextTicketID = ticket.getTicketID() + 1;
+        }
+        if (ticket.getSubmissionOrder() >= nextSubmissionOrder) {
+            nextSubmissionOrder = ticket.getSubmissionOrder() + 1;
+        }
+    }
+
+    /**
      * Returns only the tickets this requester submitted.
      */
     public ArrayList<Ticket> getTicketsByUser(User requester) {
@@ -103,7 +146,7 @@ public class HelpDeskSystem {
             return results;
         }
         for (Ticket t : allTickets) {
-            if (t.getSubmittedBy().getUserID() == requester.getUserID()) {
+            if (t.getSubmittedBy() != null && t.getSubmittedBy().getUserID() == requester.getUserID()) {
                 results.add(t);
             }
         }
@@ -286,6 +329,23 @@ public class HelpDeskSystem {
      */
     public int getOpenQueueSize() {
         return openQueue.size();
+    }
+
+    public int getNextSubmissionOrder() {
+        return nextSubmissionOrder;
+    }
+
+    public void setNextSubmissionOrder(int order) {
+        this.nextSubmissionOrder = order;
+    }
+
+    public void clear() {
+        allTickets.clear();
+        ticketsByID.clear();
+        openQueue.clear();
+        users.clear();
+        nextTicketID = 1;
+        nextSubmissionOrder = 1;
     }
 
     // ================= PRIVATE HELPERS =================

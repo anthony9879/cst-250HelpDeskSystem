@@ -1,5 +1,7 @@
 package helpdesk;
 
+import jakarta.persistence.*;
+
 /**
  * One help desk ticket.
  *
@@ -11,18 +13,51 @@ package helpdesk;
  *   assignedTo      (when staff processes it)
  *   status          (IN_PROGRESS, then CLOSED)
  *   resolutionNote  (required when closing)
+ *
+ * Persisted in the PostgreSQL 'tickets' table.
  */
+@Entity
+@Table(name = "tickets")
 public class Ticket {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ticket_id")
     private int ticketID;
+
+    @Column(nullable = false)
     private String category;
+
+    @Column(columnDefinition = "TEXT", nullable = false)
     private String description;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Priority priority;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Status status;
+
+    @Column(name = "submission_order", nullable = false)
     private int submissionOrder;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "submitted_by_id", nullable = false)
     private User submittedBy;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "assigned_to_id")
     private User assignedTo;
+
+    @Column(name = "resolution_note", columnDefinition = "TEXT")
     private String resolutionNote;
+
+    /**
+     * Protected no-arg constructor required by JPA.
+     */
+    protected Ticket() {
+    }
 
     // ---------- Constructor ----------
 
@@ -81,6 +116,30 @@ public class Ticket {
 
     // ---------- Setters ----------
 
+    public void setTicketID(int ticketID) {
+        this.ticketID = ticketID;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setPriority(Priority priority) {
+        this.priority = priority;
+    }
+
+    public void setSubmissionOrder(int submissionOrder) {
+        this.submissionOrder = submissionOrder;
+    }
+
+    public void setSubmittedBy(User submittedBy) {
+        this.submittedBy = submittedBy;
+    }
+
     public void setStatus(Status status) {
         this.status = status;
     }
@@ -102,7 +161,7 @@ public class Ticket {
                 + " [" + priority + "] "
                 + category + " - " + description
                 + " | Status: " + status
-                + " | By: " + submittedBy.getName();
+                + " | By: " + (submittedBy != null ? submittedBy.getName() : "Unknown");
 
         if (assignedTo != null) {
             result += " | Assigned to: " + assignedTo.getName();

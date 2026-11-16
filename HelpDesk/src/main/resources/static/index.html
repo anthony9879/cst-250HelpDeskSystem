@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University IT Help Desk | Roosevelt University</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Roosevelt University</h1>
+                    <span class="brand-sub">IT Help Desk System &bull; CST 250</span>
+                </div>
+            </div>
+
+            <!-- User Auth Bar / Switcher -->
+            <div class="nav-user-controls">
+                <div class="quick-switcher">
+                    <label for="user-switcher-select">Switch Account:</label>
+                    <select id="user-switcher-select" class="user-select">
+                        <option value="1">🎓 Sam Carter (Student - Requester)</option>
+                        <option value="2">👨‍🏫 Dr. Rivera (Faculty - Requester)</option>
+                        <option value="3" selected>🛠️ Jordan Lee (IT Staff)</option>
+                        <option value="4">💻 Casey Morgan (IT Staff)</option>
+                    </select>
+                </div>
+
+                <div class="user-badge" id="current-user-badge">
+                    <div class="avatar" id="user-avatar">JL</div>
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">Jordan Lee</span>
+                        <span class="role-pill staff" id="user-role-pill">IT STAFF</span>
+                    </div>
+                </div>
+
+                <button id="logout-btn" class="btn btn-outline-danger btn-sm" title="Log out">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-container">
+
+        <!-- ================= STUDENT / REQUESTER DASHBOARD ================= -->
+        <section id="requester-view" class="view-panel" style="display: none;">
+            <!-- Welcome Header -->
+            <div class="panel-header">
+                <div>
+                    <h2>Student & Faculty Support Portal</h2>
+                    <p class="subtitle">Submit technical issues, request equipment, and track ticket status in real-time.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Submit Ticket Form Card -->
+                <div class="card submit-ticket-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="16"></line>
+                                <line x1="8" y1="12" x2="16" y2="12"></line>
+                            </svg>
+                        </div>
+                        <h3>Create a New Ticket</h3>
+                    </div>
+
+                    <form id="ticket-submit-form" class="card-body">
+                        <div class="form-group">
+                            <label for="ticket-category">Category <span class="required">*</span></label>
+                            <select id="ticket-category" class="form-control" required>
+                                <option value="" disabled selected>Select category...</option>
+                                <option value="Network">Network & Wi-Fi</option>
+                                <option value="Account">Account & Blackboard Login</option>
+                                <option value="Hardware">Hardware & Classroom Equipment</option>
+                                <option value="Software">Software & Lab Applications</option>
+                                <option value="Printing">Campus Printing & PaperCut</option>
+                                <option value="General">Other / General Technical Support</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ticket-description">Problem Description <span class="required">*</span></label>
+                            <textarea id="ticket-description" class="form-control" rows="4" 
+                                placeholder="Describe the issue clearly (e.g. WiFi disconnecting in Auditorium 401 on Mac laptop)..." required></textarea>
+                            <span class="help-text">Please provide as much context as possible.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Priority Level <span class="required">*</span></label>
+                            <div class="priority-options">
+                                <label class="priority-radio-card high">
+                                    <input type="radio" name="priority" value="HIGH">
+                                    <div class="radio-content">
+                                        <span class="priority-badge high">HIGH</span>
+                                        <span class="radio-desc">Urgent — class or work blocked</span>
+                                    </div>
+                                </label>
+
+                                <label class="priority-radio-card medium active">
+                                    <input type="radio" name="priority" value="MEDIUM" checked>
+                                    <div class="radio-content">
+                                        <span class="priority-badge medium">MEDIUM</span>
+                                        <span class="radio-desc">Moderate — partial impact</span>
+                                    </div>
+                                </label>
+
+                                <label class="priority-radio-card low">
+                                    <input type="radio" name="priority" value="LOW">
+                                    <div class="radio-content">
+                                        <span class="priority-badge low">LOW</span>
+                                        <span class="radio-desc">General question or minor issue</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="submit-ticket-btn" class="btn btn-primary btn-block">
+                                Submit Ticket
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- My Tickets History Card -->
+                <div class="card tickets-list-card">
+                    <div class="card-header space-between">
+                        <div class="header-with-badge">
+                            <h3>My Submitted Tickets</h3>
+                            <span class="count-badge" id="requester-ticket-count">0</span>
+                        </div>
+                        <button id="refresh-requester-tickets-btn" class="btn btn-ghost btn-sm" title="Refresh list">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 4 23 10 17 10"></polyline>
+                                <polyline points="1 20 1 14 7 14"></polyline>
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                            </svg>
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div class="card-body no-padding">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Priority</th>
+                                        <th>Category</th>
+                                        <th>Description</th>
+                                        <th>Status</th>
+                                        <th>Resolution / Assigned</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="requester-tickets-table-body">
+                                    <tr>
+                                        <td colspan="6" class="text-center empty-state">Loading tickets...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= IT STAFF DASHBOARD ================= -->
+        <section id="staff-view" class="view-panel">
+            <!-- Staff Top Bar & Queue Stats Banner -->
+            <div class="staff-hero-banner">
+                <div class="queue-info">
+                    <span class="queue-label">CURRENT TRIAGE QUEUE</span>
+                    <div class="queue-metric">
+                        <span class="queue-count" id="staff-queue-size">0</span>
+                        <span class="queue-desc">Tickets waiting in Priority Queue (FIFO by Priority)</span>
+                    </div>
+                </div>
+
+                <div class="staff-hero-actions">
+                    <button id="process-next-ticket-btn" class="btn btn-accent btn-lg pulse-hover">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        Process Next Ticket
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Navigation for Staff -->
+            <div class="staff-tabs">
+                <button class="tab-btn active" data-tab="active-tickets-tab">Active Tickets</button>
+                <button class="tab-btn" data-tab="closed-tickets-tab">Closed Ticket History</button>
+            </div>
+
+            <!-- Tab 1: Active Tickets -->
+            <div id="active-tickets-tab" class="tab-content active">
+                <div class="card">
+                    <!-- Filters & Search Toolbar -->
+                    <div class="card-toolbar">
+                        <div class="search-box">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="staff-search-input" placeholder="Search by Ticket ID (e.g. 1)...">
+                        </div>
+
+                        <div class="toolbar-filters">
+                            <select id="staff-category-filter" class="form-control form-control-sm">
+                                <option value="">All Categories</option>
+                                <option value="Network">Network</option>
+                                <option value="Account">Account</option>
+                                <option value="Hardware">Hardware</option>
+                                <option value="Software">Software</option>
+                                <option value="Printing">Printing</option>
+                            </select>
+
+                            <button id="sort-priority-btn" class="btn btn-outline btn-sm">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <polyline points="19 12 12 19 5 12"></polyline>
+                                </svg>
+                                Sort by Priority (Selection Sort)
+                            </button>
+
+                            <button id="reset-filters-btn" class="btn btn-ghost btn-sm">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Priority</th>
+                                    <th>Category</th>
+                                    <th>Description</th>
+                                    <th>Requester</th>
+                                    <th>Status</th>
+                                    <th>Assigned To</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staff-tickets-table-body">
+                                <tr>
+                                    <td colspan="8" class="text-center empty-state">Loading tickets...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Closed Tickets History -->
+            <div id="closed-tickets-tab" class="tab-content" style="display: none;">
+                <div class="card">
+                    <div class="card-header space-between">
+                        <h3>Closed Ticket Archive</h3>
+                        <span class="count-badge" id="closed-ticket-count">0</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Priority</th>
+                                    <th>Category</th>
+                                    <th>Description</th>
+                                    <th>Requester</th>
+                                    <th>Handled By</th>
+                                    <th>Resolution Note</th>
+                                </tr>
+                            </thead>
+                            <tbody id="closed-tickets-table-body">
+                                <tr>
+                                    <td colspan="7" class="text-center empty-state">No closed tickets yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= CLOSE TICKET MODAL ================= -->
+    <div id="close-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Close Ticket #<span id="close-ticket-id"></span></h3>
+                <button class="modal-close-btn" id="cancel-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-instruction">
+                    A resolution note is <strong>strictly required</strong> to close this ticket. Describe how the issue was resolved for the requester and history records.
+                </p>
+                <div class="form-group">
+                    <label for="close-resolution-note">Resolution Note <span class="required">*</span></label>
+                    <textarea id="close-resolution-note" class="form-control" rows="4" 
+                        placeholder="e.g. Replaced faulty Cat6 cable in wall jack; verified connection speed at 1Gbps." required></textarea>
+                </div>
+                <div id="modal-error-message" class="alert alert-danger" style="display: none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="modal-cancel-btn">Cancel</button>
+                <button class="btn btn-danger" id="modal-confirm-close-btn">Confirm Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
