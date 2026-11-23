@@ -66,10 +66,17 @@ public class HelpDeskSystem {
     // ================= REQUESTER ACTIONS =================
 
     /**
-     * Creates a new ticket and adds it to all three ticket structures.
-     * Returns the new ticket so caller can process or save it.
+     * Creates a new ticket and adds it to all three ticket structures (default title = category).
      */
     public Ticket submitTicket(User requester, String category, String description, Priority priority) {
+        return submitTicket(requester, category, category, description, priority);
+    }
+
+    /**
+     * Creates a new ticket with a title and adds it to all three ticket structures.
+     * Returns the new ticket so caller can process or save it.
+     */
+    public Ticket submitTicket(User requester, String title, String category, String description, Priority priority) {
         // ----- Validation -----
         if (requester == null) {
             throw new IllegalArgumentException("You must be logged in to submit a ticket.");
@@ -85,7 +92,7 @@ public class HelpDeskSystem {
         }
 
         // ----- Build the ticket -----
-        Ticket ticket = new Ticket(nextTicketID, category.trim(), description.trim(),
+        Ticket ticket = new Ticket(nextTicketID, title, category.trim(), description.trim(),
                                    priority, nextSubmissionOrder, requester);
 
         // ----- Store it everywhere it belongs -----

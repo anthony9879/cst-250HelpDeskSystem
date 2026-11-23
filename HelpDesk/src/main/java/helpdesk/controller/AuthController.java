@@ -27,6 +27,7 @@ public class AuthController {
         private String email;
         private String password;
         private Integer userId;
+        private String role; // optional for 1-click demo from Stitch ('student', 'faculty', 'tech')
 
         public String getEmail() {
             return email;
@@ -51,13 +52,34 @@ public class AuthController {
         public void setUserId(Integer userId) {
             this.userId = userId;
         }
+
+        public String getRole() {
+            return role;
+        }
+
+        public void setRole(String role) {
+            this.role = role;
+        }
     }
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request, HttpSession session) {
         try {
-            User user;
-            if (request.getUserId() != null && (request.getEmail() == null || request.getEmail().isEmpty())) {
+            User user = null;
+            if (request.getRole() != null && !request.getRole().trim().isEmpty() && (request.getEmail() == null || request.getEmail().trim().isEmpty())) {
+                // 1-Click Fast Demo by Role
+                String r = request.getRole().trim().toLowerCase();
+                if ("tech".equals(r) || "staff".equals(r)) {
+                    user = helpDeskService.getUserByEmail("luke.levesque@university.edu");
+                    if (user == null) user = helpDeskService.getUser(3); // Jordan
+                } else if ("faculty".equals(r)) {
+                    user = helpDeskService.getUserByEmail("e.martinez@cs.university.edu");
+                    if (user == null) user = helpDeskService.getUser(2); // Dr. Rivera
+                } else {
+                    user = helpDeskService.getUserByEmail("reese.kruschke@university.edu");
+                    if (user == null) user = helpDeskService.getUser(1); // Sam Carter
+                }
+            } else if (request.getUserId() != null && (request.getEmail() == null || request.getEmail().isEmpty())) {
                 // Quick login via user ID (matches original console workflow)
                 user = helpDeskService.getUser(request.getUserId());
                 if (user == null) {
@@ -67,6 +89,10 @@ public class AuthController {
             } else {
                 // Email + Password login (secure BCrypt verification)
                 user = helpDeskService.authenticate(request.getEmail(), request.getPassword());
+            }
+
+            if (user == null) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "User not found"));
             }
 
             session.setAttribute("currentUser", user);

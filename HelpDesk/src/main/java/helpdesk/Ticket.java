@@ -6,7 +6,7 @@ import jakarta.persistence.*;
  * One help desk ticket.
  *
  * Set when the ticket is created (by HelpDeskSystem.submitTicket):
- *   ticketID, category, description, priority, submissionOrder, submittedBy
+ *   ticketID, title, category, description, priority, submissionOrder, submittedBy
  *   status always starts as Status.OPEN
  *
  * Set later by staff:
@@ -24,6 +24,9 @@ public class Ticket {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ticket_id")
     private int ticketID;
+
+    @Column(name = "title")
+    private String title;
 
     @Column(nullable = false)
     private String category;
@@ -59,12 +62,24 @@ public class Ticket {
     protected Ticket() {
     }
 
-    // ---------- Constructor ----------
+    // ---------- Constructors ----------
 
+    /**
+     * Original constructor from console application (title defaults to category).
+     */
     public Ticket(int ticketID, String category, String description,
+                  Priority priority, int submissionOrder, User submittedBy) {
+        this(ticketID, category, category, description, priority, submissionOrder, submittedBy);
+    }
+
+    /**
+     * Full constructor including short summary title.
+     */
+    public Ticket(int ticketID, String title, String category, String description,
                   Priority priority, int submissionOrder, User submittedBy) {
 
         this.ticketID = ticketID;
+        this.title = (title != null && !title.trim().isEmpty()) ? title.trim() : category;
         this.category = category;
         this.description = description;
         this.priority = priority;
@@ -80,6 +95,13 @@ public class Ticket {
 
     public int getTicketID() {
         return ticketID;
+    }
+
+    public String getTitle() {
+        if (title != null && !title.trim().isEmpty()) {
+            return title;
+        }
+        return category;
     }
 
     public String getCategory() {
@@ -118,6 +140,10 @@ public class Ticket {
 
     public void setTicketID(int ticketID) {
         this.ticketID = ticketID;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public void setCategory(String category) {
@@ -159,7 +185,8 @@ public class Ticket {
 
         String result = "#" + ticketID
                 + " [" + priority + "] "
-                + category + " - " + description
+                + (title != null ? title + " (" + category + ")" : category)
+                + " - " + description
                 + " | Status: " + status
                 + " | By: " + (submittedBy != null ? submittedBy.getName() : "Unknown");
 

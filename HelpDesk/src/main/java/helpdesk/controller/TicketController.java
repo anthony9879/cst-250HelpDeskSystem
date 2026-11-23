@@ -32,10 +32,19 @@ public class TicketController {
     // ================= REQUESTER ENDPOINTS =================
 
     public static class TicketSubmissionRequest {
+        private String title;
         private String category;
         private String description;
         private Priority priority;
         private Integer userId; // Optional fallback if session not used
+
+        public String getTitle() {
+            return title;
+        }
+
+        public void setTitle(String title) {
+            this.title = title;
+        }
 
         public String getCategory() {
             return category;
@@ -81,7 +90,7 @@ public class TicketController {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "You must be logged in to submit a ticket."));
             }
 
-            Ticket ticket = helpDeskService.submitTicket(user, request.getCategory(), request.getDescription(), request.getPriority());
+            Ticket ticket = helpDeskService.submitTicket(user, request.getTitle(), request.getCategory(), request.getDescription(), request.getPriority());
             return ResponseEntity.status(HttpStatus.CREATED).body(ticket);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
