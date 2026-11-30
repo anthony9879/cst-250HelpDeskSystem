@@ -2,14 +2,17 @@
 
 **Course:** CST 250 (Computer Science II), Roosevelt University  
 **Group:** Group 2  
-**Current Branch:** `feature/stitch-ui-integration`  
-**Current Commit:** `d08224d`  
+**Repository:** [https://github.com/anthony9879/cst-250HelpDeskSystem](https://github.com/anthony9879/cst-250HelpDeskSystem)  
+**Branch:** `main`  
+
+> [!NOTE]
+> **Classroom Prototype Notice:** This application is an educational prototype developed for CST 250 (Computer Science II) at Roosevelt University. It demonstrates Java data structures, algorithmic sorting, REST APIs, and database persistence for local evaluation and live classroom demonstration, not as a hardened production system.
 
 ---
 
 ## 1. Project Overview & Purpose
 
-The **University IT Help Desk System** is a full-stack web application designed to streamline campus technical support for students, faculty, and IT help desk technicians. Originally designed as a Java console application during earlier development phases, the project has been fully transitioned into a production-grade Spring Boot web application with an integrated, responsive UI foundation exported from **Google Stitch**.
+The **University IT Help Desk System** is a full-stack web application designed to streamline campus technical support for students, faculty, and IT help desk technicians. Originally designed as a Java console application during earlier development phases, the project has been fully transitioned into a functional Spring Boot web application prototype with an integrated, responsive UI foundation exported from **Google Stitch**.
 
 The application manages support requests through academic urgency and arrival time, pairing classic Computer Science II in-memory data structures (`PriorityQueue`, `HashMap`, `ArrayList`, Selection Sort) with modern Spring Boot REST APIs and relational database persistence.
 
@@ -296,7 +299,8 @@ To execute the JUnit 5 test suite:
 
 Per the course final project submission guidelines, the final package includes:
 1. **Final PRD:** Complete Product Requirements Document defining project scope and workflows.
-2. **GitHub Repository Link:** Remote repository URL containing full commit history and team contributions.
+2. **GitHub Repository Link:** [https://github.com/anthony9879/cst-250HelpDeskSystem](https://github.com/anthony9879/cst-250HelpDeskSystem) (successfully merged into `main`; verified via fresh clone in a separate local directory on development MacBook; 7/7 automated tests passed).
 3. **PROJECT_CHECKLIST.md:** Verification status across all architectural, algorithmic, and functional requirements.
 4. **DEVELOPMENT_LOG.md:** Development milestones, automated test results, and verified manual test records.
+5. **Application Source Tree:** (Optional in submission ZIP unless explicitly required by the professor).
 
