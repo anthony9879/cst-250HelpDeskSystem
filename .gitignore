@@ -4,3 +4,21 @@ target/
 .idea/
 *.iml
 data/
+
+# Environment and local secrets
+.env
+.env.*
+*.env
+
+# H2 Database files
+*.mv.db
+*.trace.db
+
+# Additional IDE and editor files
+.vscode/
+.project
+.classpath
+.settings/
+
+# Log files
+*.log
