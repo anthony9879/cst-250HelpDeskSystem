@@ -2,8 +2,11 @@
 
 **Course:** CST 250 (Computer Science II), Roosevelt University  
 **Group:** Group 2 (Active: Anthony Barcenas, Audelina Vargas, Henry Barrientos)  
-**Current Branch:** `feature/stitch-ui-integration`  
-**Current Commit:** `d08224d`  
+**Repository:** [https://github.com/anthony9879/cst-250HelpDeskSystem](https://github.com/anthony9879/cst-250HelpDeskSystem)  
+**Branch:** `main`  
+
+> [!NOTE]
+> **Classroom Prototype Notice:** This development log documents the implementation, automated verification, and manual testing of an educational prototype developed for CST 250 (Computer Science II) at Roosevelt University. It is designed for classroom demonstration and evaluation, not as a hardened production system.
 
 ---
 
@@ -66,6 +69,21 @@ This log documents verified development milestones derived from the Git history 
   * Integrated Closed Tickets Archive table accessed via "📁 View Closed Archive".
   * Created dynamic user/role switcher for seamless live demonstration of student, faculty, and technician roles.
   * Updated `HelpDeskService` with `seedUserIfMissing()` to safely initialize pre-configured demo user accounts (`reese.kruschke@university.edu`, `luke.levesque@university.edu`, `e.martinez@cs.university.edu`) into existing databases.
+
+---
+
+### Milestone 4: Repository Transfer, GitHub Merge & Clean-Clone Verification
+**Date:** November 29, 2026  
+**Primary Contributor:** Anthony Barcenas (`anthony9879`)
+
+* Transferred repository ownership to `anthony9879/cst-250HelpDeskSystem` and updated local Git remotes to point to [https://github.com/anthony9879/cst-250HelpDeskSystem](https://github.com/anthony9879/cst-250HelpDeskSystem).
+* Invited active team members as GitHub collaborators (invitation acceptance remains pending verification).
+* Pushed `feature/stitch-ui-integration` to GitHub, opened Pull Request #1, and successfully merged the complete application into the `main` branch (commit `818070f`).
+* Strengthened the root `.gitignore` to prevent committing local environment files, secret overrides, IDE metadata, and database files.
+* Verified complete application build, startup, and automated test execution on a fresh clone in a separate directory on the same development MacBook using `bash mvnw`:
+  * **Automated test suite:** 7 tests run, 0 failures, 0 errors, 0 skipped (100% pass rate).
+* Corrected executable permissions on the Maven Wrapper (`chmod +x HelpDesk/mvnw`) to mode `100755` in Git so future executions do not require explicit `bash` invocation.
+* Preserved all 16 manual test scenarios and verified results from the November 29, 2026 testing session.
 
 ---
 
@@ -167,13 +185,14 @@ This log documents verified development milestones derived from the Git history 
 
 ## 5. Summary of Completed vs. Pending Deliverables
 
-* **Source Code & Architecture:** Functionally tested, pending final integration and clean-clone verification on `feature/stitch-ui-integration` (`d08224d`).
-* **Data Structures & Algorithms:** Verified in `HelpDeskSystem.java` and covered by JUnit 5 tests.
+* **Source Code & Architecture:** Successfully merged into `main` ([https://github.com/anthony9879/cst-250HelpDeskSystem](https://github.com/anthony9879/cst-250HelpDeskSystem)); clean-clone verified in separate directory on development MacBook (using `bash mvnw`); executable permissions corrected to `100755` on `HelpDesk/mvnw`.
+* **Data Structures & Algorithms:** Preserved in `HelpDeskSystem.java` and verified by 7/7 passing automated unit tests.
 * **Database Persistence:** Verified with embedded H2 file database at `HelpDesk/data/helpdesk.mv.db` for the final course demonstration. PostgreSQL configuration in `application.properties` remains an optional, unverified architectural template.
-* **Documentation:** `README.md`, `HelpDesk/README.md`, `PROJECT_CHECKLIST.md`, and `DEVELOPMENT_LOG.md` fully up to date.
+* **Documentation:** `README.md`, `HelpDesk/README.md`, `PROJECT_CHECKLIST.md`, and `DEVELOPMENT_LOG.md` fully up to date and synchronized with `main`.
 * **Required Final Submission Package:**
   1. Final PRD (Product Requirements Document).
-  2. GitHub repository link.
+  2. GitHub repository link: [https://github.com/anthony9879/cst-250HelpDeskSystem](https://github.com/anthony9879/cst-250HelpDeskSystem).
   3. `PROJECT_CHECKLIST.md`.
   4. `DEVELOPMENT_LOG.md`.
-* **Next Steps:** Conduct team PRD sign-off with active members, verify GitHub collaborator permissions for all three active team members, push/merge to `main`, verify clean installation, and rehearse final live demonstration.
+  *(Note: Complete application source tree in submission ZIP is optional unless explicitly required by the professor).*
+* **Next Steps:** Verify GitHub collaborator invitation acceptance with active team members, conduct final team PRD sign-off, and rehearse the final live classroom demonstration.

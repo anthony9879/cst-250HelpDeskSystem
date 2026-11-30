@@ -2,8 +2,11 @@
 
 **Course:** CST 250 (Computer Science II), Roosevelt University  
 **Group:** Group 2 (Anthony Barcenas, Audelina Vargas, Henry Barrientos)  
-**Current Branch:** `feature/stitch-ui-integration`  
-**Current Commit:** `d08224d`  
+**Repository:** [https://github.com/anthony9879/cst-250HelpDeskSystem](https://github.com/anthony9879/cst-250HelpDeskSystem)  
+**Branch:** `main`  
+
+> [!NOTE]
+> **Classroom Prototype Notice:** This checklist tracks an educational prototype developed for CST 250 (Computer Science II) at Roosevelt University to demonstrate Java collections, sorting algorithms, REST API integration, and database persistence. It is designed for classroom demonstration and evaluation, not as a hardened production system.
 
 This document tracks all completed project requirements and remaining submission tasks for the CST 250 Group 2 final project. Items marked with `[x]` represent verified, implemented, and tested capabilities. Items marked with `[ ]` represent remaining submission or administrative tasks.
 
@@ -101,15 +104,15 @@ This document tracks all completed project requirements and remaining submission
 ## 7. Remaining Submission & Finalization Tasks (`[ ]` Pending)
 
 - [ ] **PRD Finalization:** Review and finalize the formal Product Requirements Document (PRD) with all three active Group 2 members.
-- [ ] **GitHub Repository Ownership & Access:** Verify all three active team members (Anthony Barcenas, Audelina Vargas, Henry Barrientos) have collaborator access and appropriate permissions on the GitHub repository.
-- [ ] **Push & Pull Request Merge:** Push `feature/stitch-ui-integration` to GitHub, open a pull request into `main`, conduct team code review, and merge.
-- [ ] **Clean Clone Verification:** Clone the repository to a fresh directory on an independent computer and verify startup using `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev`.
+- [ ] **GitHub Repository Ownership & Access:** Repository ownership transferred to `anthony9879/cst-250HelpDeskSystem` and local remote updated; active team members have been invited as GitHub collaborators, but invitation acceptance remains pending verification.
+- [x] **Push & Pull Request Merge:** Pushed `feature/stitch-ui-integration` to GitHub, opened Pull Request #1, and successfully merged into `main` branch.
+- [x] **Clean Clone Verification & Automated Tests:** Cloned repository to a separate directory on the same development MacBook; application startup and tests were verified using `bash mvnw` (executable permission on `HelpDesk/mvnw` has since been corrected to mode `100755`); confirmed 7/7 automated tests passing (7 tests run, 0 failures, 0 errors, 0 skipped).
 - [ ] **Submission ZIP Archive Preparation:** Package the final project ZIP archive according to the professor's submission requirements, including:
   - Final PRD (Product Requirements Document)
-  - GitHub repository link
+  - GitHub repository link ([https://github.com/anthony9879/cst-250HelpDeskSystem](https://github.com/anthony9879/cst-250HelpDeskSystem))
   - `PROJECT_CHECKLIST.md`
   - `DEVELOPMENT_LOG.md`
-  - Complete application source tree (excluding `target/` build directory and `.mv.db` database locks).
+  - Complete application source tree (optional in submission ZIP unless explicitly required by the professor; excludes `target/` build directory and `.mv.db` database locks).
 - [ ] **Live Demonstration Rehearsal:** Practice the group demonstration workflow:
   1. Student submitting low and medium tickets.
   2. Faculty submitting an urgent high-priority classroom ticket.
@@ -117,4 +120,4 @@ This document tracks all completed project requirements and remaining submission
   4. Technician running Selection Sort ("↕️ Sort by Priority").
   5. Technician closing a ticket with resolution notes ("Confirm & Mark CLOSED") and reviewing the Closed Archive ("📁 View Closed Archive").
   6. Server restart demonstrating persistent state in H2.
-- [ ] **Current Codebase Status:** Functionally tested, pending final integration and clean-clone verification.
+- [x] **Current Codebase Status:** Successfully merged into `main`, fresh-clone verified on development MacBook, executable permissions corrected to mode `100755` on `HelpDesk/mvnw`, and functionally validated.

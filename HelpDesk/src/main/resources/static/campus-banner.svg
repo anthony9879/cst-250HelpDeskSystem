@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Background Sky Gradient -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="45%" stop-color="#1e3a8a" />
+      <stop offset="85%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#172554" />
+    </linearGradient>
+
+    <!-- Ambient Glow Gradient -->
+    <radialGradient id="glowGrad" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.35" />
+      <stop offset="60%" stop-color="#3b82f6" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Campus Ground Gradient -->
+    <linearGradient id="groundGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#090d16" />
+    </linearGradient>
+
+    <!-- Architectural Silhouette Gradients -->
+    <linearGradient id="hallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="hallAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.25" />
+      <stop offset="50%" stop-color="#93c5fd" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sky Canvas -->
+  <rect width="1200" height="400" fill="url(#skyGrad)" />
+  <rect width="1200" height="400" fill="url(#glowGrad)" />
+
+  <!-- Constellation / Network Connectivity Lines in Sky -->
+  <g stroke="#93c5fd" stroke-opacity="0.2" stroke-width="1.2" stroke-dasharray="4,4">
+    <line x1="80" y1="90" x2="220" y2="70" />
+    <line x1="220" y1="70" x2="380" y2="110" />
+    <line x1="380" y1="110" x2="520" y2="60" />
+    <line x1="520" y1="60" x2="680" y2="85" />
+    <line x1="680" y1="85" x2="840" y2="55" />
+    <line x1="840" y1="55" x2="1000" y2="95" />
+    <line x1="1000" y1="95" x2="1120" y2="75" />
+    <line x1="220" y1="70" x2="280" y2="150" />
+    <line x1="520" y1="60" x2="600" y2="140" />
+    <line x1="840" y1="55" x2="910" y2="135" />
+  </g>
+
+  <!-- Network Nodes -->
+  <g fill="#93c5fd">
+    <circle cx="80" cy="90" r="3" fill-opacity="0.4" />
+    <circle cx="220" cy="70" r="3.5" fill-opacity="0.6" />
+    <circle cx="380" cy="110" r="2.5" fill-opacity="0.4" />
+    <circle cx="520" cy="60" r="4" fill-opacity="0.7" />
+    <circle cx="680" cy="85" r="3" fill-opacity="0.5" />
+    <circle cx="840" cy="55" r="4" fill-opacity="0.75" />
+    <circle cx="1000" cy="95" r="3" fill-opacity="0.5" />
+    <circle cx="1120" cy="75" r="3" fill-opacity="0.4" />
+    <circle cx="280" cy="150" r="2.5" fill-opacity="0.35" />
+    <circle cx="600" cy="140" r="3" fill-opacity="0.4" />
+    <circle cx="910" cy="135" r="2.5" fill-opacity="0.35" />
+  </g>
+
+  <!-- Distant Background Campus Silhouette -->
+  <g fill="#132347" fill-opacity="0.7">
+    <!-- Left academic halls -->
+    <rect x="40" y="210" width="130" height="110" rx="3" />
+    <polygon points="105,170 35,210 175,210" />
+    <rect x="185" y="230" width="95" height="90" rx="2" />
+    <!-- Science / Engineering complex -->
+    <rect x="295" y="195" width="140" height="125" rx="3" />
+    <rect x="350" y="160" width="30" height="35" />
+    <!-- Right science quad & residences -->
+    <rect x="760" y="200" width="150" height="120" rx="3" />
+    <rect x="925" y="220" width="110" height="100" rx="2" />
+    <polygon points="980,185 920,220 1040,220" />
+    <rect x="1050" y="210" width="115" height="110" rx="3" />
+  </g>
+
+  <!-- Distant Window Glows -->
+  <g fill="#93c5fd" fill-opacity="0.35">
+    <rect x="60" y="230" width="10" height="15" rx="1" />
+    <rect x="85" y="230" width="10" height="15" rx="1" />
+    <rect x="110" y="230" width="10" height="15" rx="1" />
+    <rect x="135" y="230" width="10" height="15" rx="1" />
+    <rect x="315" y="215" width="12" height="18" rx="1" />
+    <rect x="340" y="215" width="12" height="18" rx="1" />
+    <rect x="390" y="215" width="12" height="18" rx="1" />
+    <rect x="415" y="215" width="12" height="18" rx="1" />
+    <rect x="785" y="220" width="12" height="18" rx="1" />
+    <rect x="815" y="220" width="12" height="18" rx="1" />
+    <rect x="845" y="220" width="12" height="18" rx="1" />
+    <rect x="875" y="220" width="12" height="18" rx="1" />
+    <rect x="1075" y="230" width="10" height="15" rx="1" />
+    <rect x="1100" y="230" width="10" height="15" rx="1" />
+    <rect x="1125" y="230" width="10" height="15" rx="1" />
+  </g>
+
+  <!-- Main Central University Hall (University Operations & Library) -->
+  <g fill="url(#hallGrad)">
+    <!-- Base building body -->
+    <rect x="450" y="190" width="300" height="140" rx="3" />
+    <!-- Classic Collegiate Triangular Pediment -->
+    <polygon points="600,140 440,190 760,190" />
+    <polygon points="600,146 450,190 750,190" fill="url(#hallAccent)" />
+
+    <!-- Central Clock / Bell Tower -->
+    <rect x="565" y="85" width="70" height="60" rx="2" />
+    <polygon points="600,45 560,85 640,85" />
+    <!-- Spire / Weather Vane -->
+    <line x1="600" y1="45" x2="600" y2="28" stroke="#93c5fd" stroke-width="2.5" />
+    <circle cx="600" cy="26" r="3" fill="#93c5fd" />
+
+    <!-- Clock Face -->
+    <circle cx="600" cy="115" r="14" fill="#0f172a" stroke="#93c5fd" stroke-width="2" />
+    <circle cx="600" cy="115" r="2" fill="#93c5fd" />
+    <line x1="600" y1="115" x2="600" y2="106" stroke="#93c5fd" stroke-width="1.8" />
+    <line x1="600" y1="115" x2="607" y2="115" stroke="#93c5fd" stroke-width="1.5" />
+
+    <!-- Portico Columns -->
+    <g fill="#334155">
+      <rect x="480" y="200" width="14" height="110" rx="2" />
+      <rect x="525" y="200" width="14" height="110" rx="2" />
+      <rect x="570" y="200" width="14" height="110" rx="2" />
+      <rect x="616" y="200" width="14" height="110" rx="2" />
+      <rect x="661" y="200" width="14" height="110" rx="2" />
+      <rect x="706" y="200" width="14" height="110" rx="2" />
+    </g>
+
+    <!-- Warm Arched Entrance & Hall Windows -->
+    <path d="M 585 310 L 585 260 A 15 15 0 0 1 615 260 L 615 310 Z" fill="#60a5fa" fill-opacity="0.45" />
+    <path d="M 500 250 L 500 230 A 7 7 0 0 1 514 230 L 514 250 Z" fill="#93c5fd" fill-opacity="0.4" />
+    <path d="M 545 250 L 545 230 A 7 7 0 0 1 559 230 L 559 250 Z" fill="#93c5fd" fill-opacity="0.4" />
+    <path d="M 641 250 L 641 230 A 7 7 0 0 1 655 230 L 655 250 Z" fill="#93c5fd" fill-opacity="0.4" />
+    <path d="M 686 250 L 686 230 A 7 7 0 0 1 700 230 L 700 250 Z" fill="#93c5fd" fill-opacity="0.4" />
+  </g>
+
+  <!-- Campus Trees & Landscaping -->
+  <g fill="#0b1329">
+    <!-- Left Quad Trees -->
+    <ellipse cx="25" cy="300" rx="35" ry="50" />
+    <ellipse cx="180" cy="310" rx="28" ry="40" />
+    <ellipse cx="280" cy="305" rx="32" ry="45" />
+    <ellipse cx="420" cy="315" rx="26" ry="38" />
+    <!-- Right Quad Trees -->
+    <ellipse cx="780" cy="315" rx="26" ry="38" />
+    <ellipse cx="910" cy="308" rx="30" ry="44" />
+    <ellipse cx="1035" cy="312" rx="28" ry="40" />
+    <ellipse cx="1185" cy="298" rx="35" ry="52" />
+  </g>
+
+  <!-- Foreground Plaza / Lawn -->
+  <path d="M 0 310 Q 300 295 600 300 T 1200 310 L 1200 400 L 0 400 Z" fill="url(#groundGrad)" />
+
+  <!-- Modern Promenade Light Accent Line -->
+  <path d="M 0 322 Q 400 312 600 315 T 1200 322" stroke="#3b82f6" stroke-opacity="0.4" stroke-width="2" fill="none" />
+
+  <!-- Subtle Blueprint Tech Grid in Foreground -->
+  <g stroke="#3b82f6" stroke-opacity="0.12" stroke-width="1">
+    <line x1="200" y1="330" x2="1000" y2="330" />
+    <line x1="100" y1="360" x2="1100" y2="360" />
+    <line x1="0" y1="390" x2="1200" y2="390" />
+    <line x1="300" y1="320" x2="250" y2="400" />
+    <line x1="450" y1="320" x2="420" y2="400" />
+    <line x1="600" y1="320" x2="600" y2="400" />
+    <line x1="750" y1="320" x2="780" y2="400" />
+    <line x1="900" y1="320" x2="950" y2="400" />
+  </g>
+
+  <!-- Ambient Shimmer / Star Highlights -->
+  <g fill="#ffffff" fill-opacity="0.7">
+    <circle cx="150" cy="45" r="1.2" />
+    <circle cx="340" cy="30" r="1.5" />
+    <circle cx="480" cy="35" r="1" />
+    <circle cx="720" cy="30" r="1.3" />
+    <circle cx="890" cy="40" r="1.6" />
+    <circle cx="1060" cy="35" r="1.2" />
+  </g>
+</svg>
