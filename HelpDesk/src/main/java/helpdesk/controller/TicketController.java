@@ -83,9 +83,6 @@ public class TicketController {
     public ResponseEntity<?> submitTicket(@RequestBody TicketSubmissionRequest request, HttpSession session) {
         try {
             User user = getSessionUser(session);
-            if (user == null && request.getUserId() != null) {
-                user = helpDeskService.getUser(request.getUserId());
-            }
             if (user == null) {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "You must be logged in to submit a ticket."));
             }
@@ -98,11 +95,8 @@ public class TicketController {
     }
 
     @GetMapping("/my")
-    public ResponseEntity<?> getMyTickets(HttpSession session, @RequestParam(value = "userId", required = false) Integer userIdParam) {
+    public ResponseEntity<?> getMyTickets(HttpSession session) {
         User user = getSessionUser(session);
-        if (user == null && userIdParam != null) {
-            user = helpDeskService.getUser(userIdParam);
-        }
         if (user == null) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "You must be logged in to view your tickets."));
         }
@@ -114,14 +108,17 @@ public class TicketController {
     @GetMapping("/{id}")
     public ResponseEntity<?> getTicketById(@PathVariable("id") int id, HttpSession session) {
         User user = getSessionUser(session);
-        Ticket ticket = helpDeskService.searchByID(id);
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "You must be logged in to view ticket details."));
+        }
 
+        Ticket ticket = helpDeskService.searchByID(id);
         if (ticket == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "No ticket found with ID " + id));
         }
 
         // Requesters can only view their own tickets; staff can view any
-        if (user != null && !user.isStaff() && ticket.getSubmittedBy() != null
+        if (!user.isStaff() && ticket.getSubmittedBy() != null
                 && ticket.getSubmittedBy().getUserID() != user.getUserID()) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
                     .body(Map.of("error", "You are not authorized to view this ticket."));
@@ -139,7 +136,10 @@ public class TicketController {
             HttpSession session) {
 
         User user = getSessionUser(session);
-        if (user != null && !user.isStaff()) {
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "You must be logged in to view all tickets."));
+        }
+        if (!user.isStaff()) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "Only staff can view all tickets."));
         }
 
@@ -156,7 +156,11 @@ public class TicketController {
     }
 
     @GetMapping("/queue/size")
-    public ResponseEntity<?> getQueueSize() {
+    public ResponseEntity<?> getQueueSize(HttpSession session) {
+        User user = getSessionUser(session);
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "You must be logged in to view queue size."));
+        }
         return ResponseEntity.ok(Map.of("size", helpDeskService.getOpenQueueSize()));
     }
 
@@ -165,10 +169,9 @@ public class TicketController {
         try {
             User user = getSessionUser(session);
             if (user == null) {
-                // Default to staff user #3 (Jordan) if testing without session
-                user = helpDeskService.getUser(3);
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "You must be logged in as staff to process tickets."));
             }
-            if (user == null || !user.isStaff()) {
+            if (!user.isStaff()) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "Only staff can process tickets."));
             }
 
@@ -202,9 +205,9 @@ public class TicketController {
         try {
             User user = getSessionUser(session);
             if (user == null) {
-                user = helpDeskService.getUser(3); // default fallback staff
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "You must be logged in as staff to update status."));
             }
-            if (user == null || !user.isStaff()) {
+            if (!user.isStaff()) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "Only staff can update status."));
             }
 
@@ -235,9 +238,9 @@ public class TicketController {
         try {
             User user = getSessionUser(session);
             if (user == null) {
-                user = helpDeskService.getUser(3); // default fallback staff
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "You must be logged in as staff to close tickets."));
             }
-            if (user == null || !user.isStaff()) {
+            if (!user.isStaff()) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "Only staff can close tickets."));
             }
 
@@ -251,7 +254,10 @@ public class TicketController {
     @GetMapping("/closed")
     public ResponseEntity<?> getClosedTickets(HttpSession session) {
         User user = getSessionUser(session);
-        if (user != null && !user.isStaff()) {
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "You must be logged in as staff to view closed tickets."));
+        }
+        if (!user.isStaff()) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of("error", "Only staff can view closed tickets."));
         }
         return ResponseEntity.ok(helpDeskService.getClosedTickets());

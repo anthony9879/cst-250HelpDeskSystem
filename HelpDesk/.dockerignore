@@ -1,0 +1,34 @@
+# Local databases and runtime state
+data/
+*.mv.db
+*.trace.db
+
+# Build outputs
+target/
+*.jar
+*.class
+
+# Git repository metadata
+.git/
+.gitignore
+
+# Environment and secrets
+.env
+.env.*
+*.env
+
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Application logs
+*.log
+logs/

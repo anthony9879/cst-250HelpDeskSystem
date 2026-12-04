@@ -5,6 +5,8 @@ import helpdesk.repository.TicketRepository;
 import helpdesk.repository.UserRepository;
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -16,7 +18,7 @@ import java.util.List;
 /**
  * Service that connects the REST Controllers to:
  * 1. The in-memory HelpDeskSystem (preserving PriorityQueue, Selection Sort, HashMap, and validation rules).
- * 2. PostgreSQL persistent storage via Spring Data JPA repositories.
+ * 2. Database persistent storage via Spring Data JPA repositories.
  */
 @Service
 public class HelpDeskService {
@@ -25,23 +27,54 @@ public class HelpDeskService {
     private final UserRepository userRepository;
     private final TicketRepository ticketRepository;
     private final PasswordEncoder passwordEncoder;
+    private final Environment environment;
+
+    @Value("${ANTHONY_PASSWORD:}")
+    private String anthonyPassword;
+
+    @Value("${AUDELINA_PASSWORD:}")
+    private String audelinaPassword;
+
+    @Value("${HENRY_PASSWORD:}")
+    private String henryPassword;
 
     @Autowired
-    public HelpDeskService(UserRepository userRepository, TicketRepository ticketRepository) {
+    public HelpDeskService(UserRepository userRepository, TicketRepository ticketRepository, Environment environment) {
         this.helpDeskSystem = new HelpDeskSystem();
         this.userRepository = userRepository;
         this.ticketRepository = ticketRepository;
         this.passwordEncoder = new BCryptPasswordEncoder();
+        this.environment = environment;
+    }
+
+    public void setHostedCredentials(String anthonyPass, String audelinaPass, String henryPass) {
+        this.anthonyPassword = anthonyPass;
+        this.audelinaPassword = audelinaPass;
+        this.henryPassword = henryPass;
+    }
+
+    public boolean isRenderProfile() {
+        if (environment == null) return false;
+        for (String profile : environment.getActiveProfiles()) {
+            if ("render".equalsIgnoreCase(profile)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
-     * Initializes database on startup: seeds sample users and loads existing tickets into the in-memory engine.
+     * Initializes database on startup: seeds users and loads existing tickets into the in-memory engine.
      */
     @PostConstruct
     @Transactional
     public void init() {
-        // Seed users if missing
-        seedSampleUsers();
+        if (isRenderProfile()) {
+            seedRenderUsers();
+        } else {
+            // Seed users if missing for local development
+            seedSampleUsers();
+        }
 
         // Load all users into the in-memory HelpDeskSystem
         List<User> allUsers = userRepository.findAll();
@@ -51,7 +84,11 @@ public class HelpDeskService {
 
         // Seed initial tickets if empty (for instant testing)
         if (ticketRepository.count() == 0 && !allUsers.isEmpty()) {
-            seedSampleTickets();
+            if (isRenderProfile()) {
+                seedRenderTickets();
+            } else {
+                seedSampleTickets();
+            }
         }
 
         // Load all tickets into HelpDeskSystem (populates PriorityQueue, HashMap, allTickets list)
@@ -62,6 +99,71 @@ public class HelpDeskService {
 
         int maxOrder = ticketRepository.findMaxSubmissionOrder();
         helpDeskSystem.setNextSubmissionOrder(maxOrder + 1);
+    }
+
+    private void seedRenderUsers() {
+        if (anthonyPassword == null || anthonyPassword.trim().isEmpty() ||
+            audelinaPassword == null || audelinaPassword.trim().isEmpty() ||
+            henryPassword == null || henryPassword.trim().isEmpty()) {
+            throw new IllegalStateException("Required hosted credentials (ANTHONY_PASSWORD, AUDELINA_PASSWORD, HENRY_PASSWORD) are missing or blank. Application startup halted to prevent insecure defaults.");
+        }
+
+        seedUserIfMissing(1, "Anthony Barcenas", Role.STAFF, "anthony.barcenas@university.edu", anthonyPassword.trim());
+        seedUserIfMissing(2, "Audelina Vargas", Role.REQUESTER, "audelina.vargas@university.edu", audelinaPassword.trim());
+        seedUserIfMissing(3, "Henry Barrientos", Role.REQUESTER, "henry.barrientos@university.edu", henryPassword.trim());
+    }
+
+    private void seedRenderTickets() {
+        User anthony = userRepository.findByEmailIgnoreCase("anthony.barcenas@university.edu").orElse(null);
+        User audelina = userRepository.findByEmailIgnoreCase("audelina.vargas@university.edu").orElse(null);
+        User henry = userRepository.findByEmailIgnoreCase("henry.barrientos@university.edu").orElse(null);
+
+        if (audelina != null) {
+            Ticket t1 = helpDeskSystem.submitTicket(audelina, "Eduroam Wi-Fi Disconnection in Science Hall 302",
+                    "Wi-Fi / Network",
+                    "Laptops across Science Hall Room 302 frequently drop connections from the 'eduroam' network during lecture.",
+                    Priority.HIGH);
+            ticketRepository.save(t1);
+
+            Ticket t2 = helpDeskSystem.submitTicket(audelina, "Canvas CS250 Final Project Submission Portal 504 Gateway",
+                    "Software & Licensing",
+                    "Submitted CS250 lab zip; portal returned spinning indicator and gateway timeout.",
+                    Priority.MEDIUM);
+            if (anthony != null) {
+                t2.setStatus(Status.IN_PROGRESS);
+                t2.setAssignedTo(anthony);
+            }
+            ticketRepository.save(t2);
+
+            Ticket tClosed = helpDeskSystem.submitTicket(audelina, "Library Mac Workstation #14 Display HDMI flickering",
+                    "Hardware / Peripherals",
+                    "Second external display exhibits intermittent black screen artifacts.",
+                    Priority.LOW);
+            if (anthony != null) {
+                tClosed.setStatus(Status.CLOSED);
+                tClosed.setAssignedTo(anthony);
+                tClosed.setResolutionNote("Swapped faulty USB-C adapter dongle with verified unit; display stable.");
+            }
+            ticketRepository.save(tClosed);
+        }
+
+        if (henry != null) {
+            Ticket t3 = helpDeskSystem.submitTicket(henry, "Auditorium Projector HDMI Sync Issue",
+                    "Classroom Tech / AV",
+                    "Overhead projector displays intermittent pink color tint when connected to lectern HDMI.",
+                    Priority.HIGH);
+            ticketRepository.save(t3);
+
+            Ticket t4 = helpDeskSystem.submitTicket(henry, "Matlab Lab License Concurrent Seat Verification (Lab 4B)",
+                    "Software & Licensing",
+                    "Matlab concurrent seat license server returns Connection Refused on port 27000.",
+                    Priority.MEDIUM);
+            if (anthony != null) {
+                t4.setStatus(Status.IN_PROGRESS);
+                t4.setAssignedTo(anthony);
+            }
+            ticketRepository.save(t4);
+        }
     }
 
     private void seedUserIfMissing(int id, String name, Role role, String email, String password) {
