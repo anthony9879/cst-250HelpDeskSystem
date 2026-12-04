@@ -62,10 +62,10 @@
 <span class="text-slate-700">System Status: All Systems Operational</span>
 </div>
 <div class="items-center gap-2 pl-2 border-l border-slate-200 flex" id="header-user-wrapper" data-status-standardized="true">
-<div class="w-8 h-8 rounded-full bg-blue-100 border border-blue-200 flex items-center justify-center text-blue-800 text-xs font-bold cursor-pointer hover:ring-2 hover:ring-blue-400 transition-all" id="header-user-avatar" onclick="handleProfileHeaderClick()">EM</div>
+<div class="w-8 h-8 rounded-full bg-blue-100 border border-blue-200 flex items-center justify-center text-blue-800 text-xs font-bold cursor-pointer hover:ring-2 hover:ring-blue-400 transition-all" id="header-user-avatar" onclick="handleProfileHeaderClick()">--</div>
 <div class="hidden lg:block text-left text-xs leading-tight cursor-pointer" onclick="handleProfileHeaderClick()">
-<div class="font-bold text-slate-900" id="header-user-name">Dr. Elena Martinez</div>
-<div class="text-[11px] text-slate-500" id="header-user-role">Faculty (#8831092)</div>
+<div class="font-bold text-slate-900" id="header-user-name">User</div>
+<div class="text-[11px] text-slate-500" id="header-user-role">Signed In</div>
 </div>
 <button class="ml-1 text-xs font-semibold text-rose-600 hover:text-rose-800 hover:bg-rose-50 px-2 py-1 rounded transition-colors" onclick="logoutRole()" title="Log out and return to Welcome page">
             Log Out
@@ -149,8 +149,8 @@
 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-xs font-semibold mb-2">
 <span>🎓</span> Active Student Session
       </div>
-<h1 class="text-2xl sm:text-3xl font-bold text-[#1e3a8a] tracking-tight">Welcome back, Reese Kruschke</h1>
-<p class="text-slate-600 text-sm mt-1">Student · ID: #9021488 · Computer Science</p>
+<h1 class="text-2xl sm:text-3xl font-bold text-[#1e3a8a] tracking-tight" id="student-welcome-heading">Welcome back</h1>
+<p class="text-slate-600 text-sm mt-1" id="student-welcome-subheading">Student Account</p>
 </div>
 <div class="flex items-center gap-2 w-full md:w-auto">
 <button class="w-full md:w-auto px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer" onclick="showStudentView('submit')" type="button">
@@ -191,7 +191,7 @@
 <div class="px-6 py-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
 <div>
 <h2 class="text-lg font-bold text-slate-900">My Tickets</h2>
-<p class="text-xs text-slate-500">Showing tickets submitted by Reese Kruschke (Student ID: 9021488)</p>
+<p class="text-xs text-slate-500" id="student-tickets-scope">Showing your submitted tickets</p>
 </div>
 <!-- Search My Tickets (ID or Category) -->
 <div class="flex items-center gap-2">
@@ -214,34 +214,7 @@
 <th class="py-3 px-6 text-right">Action</th>
 </tr>
 </thead>
-<tbody class="divide-y divide-slate-100" id="student-tickets-tbody"><tr class="hover:bg-slate-50/70 transition-colors">
-        <td class="py-4 px-6 font-mono font-semibold text-blue-700 text-xs">#1042</td>
-        <td class="py-4 px-6 font-medium text-slate-800">Wi-Fi / Network</td>
-        <td class="py-4 px-6 text-slate-900 font-medium max-w-xs truncate" title="Eduroam Wi-Fi Disconnection in Science Hall 302">Eduroam Wi-Fi Disconnection in Science Hall 302</td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">High</span></td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-amber-50 text-amber-700 border border-amber-200">OPEN</span></td>
-        <td class="py-4 px-6 text-right">
-          <button class="text-xs font-semibold text-blue-600 hover:text-blue-800 hover:underline cursor-pointer" onclick="openTicketDetail(1042, 'student')">View Details</button>
-        </td>
-      </tr><tr class="hover:bg-slate-50/70 transition-colors">
-        <td class="py-4 px-6 font-mono font-semibold text-blue-700 text-xs">#1039</td>
-        <td class="py-4 px-6 font-medium text-slate-800">Software &amp; Licensing</td>
-        <td class="py-4 px-6 text-slate-900 font-medium max-w-xs truncate" title="Canvas CS301 Assignment Submission Sync Glitch">Canvas CS301 Assignment Submission Sync Glitch</td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Medium</span></td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-blue-50 text-blue-700 border border-blue-200">IN_PROGRESS</span></td>
-        <td class="py-4 px-6 text-right">
-          <button class="text-xs font-semibold text-blue-600 hover:text-blue-800 hover:underline cursor-pointer" onclick="openTicketDetail(1039, 'student')">View Details</button>
-        </td>
-      </tr><tr class="hover:bg-slate-50/70 transition-colors">
-        <td class="py-4 px-6 font-mono font-semibold text-blue-700 text-xs">#1001</td>
-        <td class="py-4 px-6 font-medium text-slate-800">Hardware / Peripherals</td>
-        <td class="py-4 px-6 text-slate-900 font-medium max-w-xs truncate" title="Library Mac Workstation #14 Display HDMI flickering">Library Mac Workstation #14 Display HDMI flickering</td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Low</span></td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-300">CLOSED</span></td>
-        <td class="py-4 px-6 text-right">
-          <button class="text-xs font-semibold text-blue-600 hover:text-blue-800 hover:underline cursor-pointer" onclick="openTicketDetail(1001, 'student')">View Details</button>
-        </td>
-      </tr></tbody>
+<tbody class="divide-y divide-slate-100" id="student-tickets-tbody"><tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">Loading tickets...</td></tr></tbody>
 </table>
 </div>
 </div>
@@ -256,8 +229,8 @@
 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-xs font-semibold mb-2">
 <span>🏫</span> Active Faculty Session
       </div>
-<h1 class="text-2xl sm:text-3xl font-bold text-[#1e3a8a] tracking-tight">Welcome, Dr. Elena Martinez</h1>
-<p class="text-slate-600 text-sm mt-1">Faculty Member · Computer Science · Faculty ID: #8831092</p>
+<h1 class="text-2xl sm:text-3xl font-bold text-[#1e3a8a] tracking-tight" id="faculty-welcome-heading">Welcome</h1>
+<p class="text-slate-600 text-sm mt-1" id="faculty-welcome-subheading">Faculty Member</p>
 </div>
 <div class="flex items-center gap-2 w-full md:w-auto">
 <button class="w-full md:w-auto px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-xl shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer" onclick="showFacultyView('submit')" type="button">
@@ -298,7 +271,7 @@
 <div class="px-6 py-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
 <div>
 <h2 class="text-lg font-bold text-slate-900">My Classroom &amp; Teaching Requests</h2>
-<p class="text-xs text-slate-500">Scoped strictly to Dr. Elena Martinez requests (Faculty ID: #8831092)</p>
+<p class="text-xs text-slate-500" id="faculty-tickets-scope">Scoped strictly to your requests</p>
 </div>
 <div class="flex items-center gap-2">
 <div class="relative">
@@ -319,25 +292,7 @@
 <th class="py-3 px-6 text-right">Action</th>
 </tr>
 </thead>
-<tbody class="divide-y divide-slate-100" id="faculty-tickets-tbody"><tr class="hover:bg-slate-50/70 transition-colors">
-        <td class="py-4 px-6 font-mono font-semibold text-emerald-800 text-xs">#1041</td>
-        <td class="py-4 px-6 font-medium text-slate-800">Classroom Tech / AV</td>
-        <td class="py-4 px-6 text-slate-900 font-medium max-w-xs truncate" title="Auditorium C Projector HDMI Sync Issue Before CS204 Lecture">Auditorium C Projector HDMI Sync Issue Before CS204 Lecture</td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">High</span></td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-blue-50 text-blue-700 border border-blue-200">IN_PROGRESS</span></td>
-        <td class="py-4 px-6 text-right">
-          <button class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 hover:underline cursor-pointer" onclick="openTicketDetail(1041, 'faculty')">View Details</button>
-        </td>
-      </tr><tr class="hover:bg-slate-50/70 transition-colors">
-        <td class="py-4 px-6 font-mono font-semibold text-emerald-800 text-xs">#1040</td>
-        <td class="py-4 px-6 font-medium text-slate-800">Software &amp; Licensing</td>
-        <td class="py-4 px-6 text-slate-900 font-medium max-w-xs truncate" title="Matlab Lab License Concurrent Seat Verification (Lab 4B)">Matlab Lab License Concurrent Seat Verification (Lab 4B)</td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Medium</span></td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-blue-50 text-blue-700 border border-blue-200">IN_PROGRESS</span></td>
-        <td class="py-4 px-6 text-right">
-          <button class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 hover:underline cursor-pointer" onclick="openTicketDetail(1040, 'faculty')">View Details</button>
-        </td>
-      </tr></tbody>
+<tbody class="divide-y divide-slate-100" id="faculty-tickets-tbody"><tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">Loading classroom requests...</td></tr></tbody>
 </table>
 </div>
 </div>
@@ -359,15 +314,15 @@
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
 <div class="space-y-1.5">
 <label class="block text-xs font-semibold text-slate-700">Ticket ID (Auto)</label>
-<input class="block w-full py-2.5 px-3.5 text-sm bg-slate-100 border border-slate-300 rounded-xl text-slate-700 font-mono font-bold cursor-not-allowed" id="req-ticket-id-preview" readonly="" type="text" value="#1043">
+<input class="block w-full py-2.5 px-3.5 text-sm bg-slate-100 border border-slate-300 rounded-xl text-slate-700 font-mono font-bold cursor-not-allowed" id="req-ticket-id-preview" readonly="" type="text" value="Assigned on Submit">
 </div>
 <div class="space-y-1.5">
 <label class="block text-xs font-semibold text-slate-700">Requester Name</label>
-<input class="block w-full py-2.5 px-3.5 text-sm bg-slate-50 border border-slate-300 rounded-xl text-slate-700 cursor-not-allowed" id="req-name" readonly="" type="text" value="Reese Kruschke">
+<input class="block w-full py-2.5 px-3.5 text-sm bg-slate-50 border border-slate-300 rounded-xl text-slate-700 cursor-not-allowed" id="req-name" readonly="" type="text" value="">
 </div>
 <div class="space-y-1.5">
 <label class="block text-xs font-semibold text-slate-700">Campus Email</label>
-<input class="block w-full py-2.5 px-3.5 text-sm bg-slate-50 border border-slate-300 rounded-xl text-slate-700 cursor-not-allowed" id="req-email" readonly="" type="email" value="reese.kruschke@university.edu">
+<input class="block w-full py-2.5 px-3.5 text-sm bg-slate-50 border border-slate-300 rounded-xl text-slate-700 cursor-not-allowed" id="req-email" readonly="" type="email" value="">
 </div>
 </div>
 <!-- Category & Priority Row -->
@@ -432,8 +387,8 @@
 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-semibold mb-1">
 <span>🛠️</span> IT Staff Queue
       </div>
-<h1 class="text-2xl sm:text-3xl font-bold text-[#1e3a8a] tracking-tight">Staff Help Desk: Luke Levesque</h1>
-<p class="text-sm text-slate-600 mt-0.5">Technician #4412 · Priority Queue Active</p>
+<h1 class="text-2xl sm:text-3xl font-bold text-[#1e3a8a] tracking-tight" id="tech-welcome-heading">Staff Help Desk</h1>
+<p class="text-sm text-slate-600 mt-0.5" id="tech-welcome-subheading">IT Staff · Priority Queue Active</p>
 </div>
 <!-- Process Next Ticket Action -->
 <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
@@ -533,51 +488,7 @@
 <th class="py-3 px-5 text-right">Staff Actions</th>
 </tr>
 </thead>
-<tbody class="divide-y divide-slate-100" id="tech-queue-tbody"><tr class="hover:bg-slate-50/70 transition-colors">
-          <td class="py-3.5 px-5 font-mono font-bold text-blue-700 text-xs">#1041</td>
-          <td class="py-3.5 px-5">
-            <div class="font-medium text-slate-900">Dr. Elena Martinez</div>
-            <div class="text-[11px] text-slate-400 font-mono">ID: 8831092</div>
-          </td>
-          <td class="py-3.5 px-5">
-            <span class="inline-block text-[11px] font-semibold text-slate-500">Classroom Tech / AV</span>
-            <div class="font-medium text-slate-900 max-w-xs truncate" title="Auditorium C Projector HDMI Sync Issue Before CS204 Lecture">Auditorium C Projector HDMI Sync Issue Before CS204 Lecture</div>
-          </td>
-          <td class="py-3.5 px-5"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">High</span></td>
-          <td class="py-3.5 px-5">
-            <select class="text-xs py-1 px-2 rounded-lg border border-slate-300 bg-white font-mono font-medium text-slate-800 focus:ring-1 focus:ring-blue-600 cursor-pointer" onchange="handleStaffStatusChange(1041, this.value)">
-              <option value="OPEN">OPEN</option>
-              <option value="IN_PROGRESS" selected="">IN_PROGRESS</option>
-              <option value="CLOSED">CLOSED...</option>
-            </select>
-          </td>
-          <td class="py-3.5 px-5 text-right space-x-1.5 whitespace-nowrap">
-            <button class="py-1 px-2.5 text-xs font-semibold rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 transition-colors cursor-pointer" onclick="openTicketDetail(1041, 'tech')">Inspect</button>
-            <button class="py-1 px-2.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors cursor-pointer" onclick="openCloseModal(1041)">✓ Close</button>
-          </td>
-        </tr><tr class="hover:bg-slate-50/70 transition-colors">
-          <td class="py-3.5 px-5 font-mono font-bold text-blue-700 text-xs">#1042</td>
-          <td class="py-3.5 px-5">
-            <div class="font-medium text-slate-900">Reese Kruschke</div>
-            <div class="text-[11px] text-slate-400 font-mono">ID: 9021488</div>
-          </td>
-          <td class="py-3.5 px-5">
-            <span class="inline-block text-[11px] font-semibold text-slate-500">Wi-Fi / Network</span>
-            <div class="font-medium text-slate-900 max-w-xs truncate" title="Eduroam Wi-Fi Disconnection in Science Hall 302">Eduroam Wi-Fi Disconnection in Science Hall 302</div>
-          </td>
-          <td class="py-3.5 px-5"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">High</span></td>
-          <td class="py-3.5 px-5">
-            <select class="text-xs py-1 px-2 rounded-lg border border-slate-300 bg-white font-mono font-medium text-slate-800 focus:ring-1 focus:ring-blue-600 cursor-pointer" onchange="handleStaffStatusChange(1042, this.value)">
-              <option value="OPEN" selected="">OPEN</option>
-              <option value="IN_PROGRESS">IN_PROGRESS</option>
-              <option value="CLOSED">CLOSED...</option>
-            </select>
-          </td>
-          <td class="py-3.5 px-5 text-right space-x-1.5 whitespace-nowrap">
-            <button class="py-1 px-2.5 text-xs font-semibold rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 transition-colors cursor-pointer" onclick="openTicketDetail(1042, 'tech')">Inspect</button>
-            <button class="py-1 px-2.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors cursor-pointer" onclick="openCloseModal(1042)">✓ Close</button>
-          </td>
-        </tr></tbody>
+<tbody class="divide-y divide-slate-100" id="tech-queue-tbody"><tr><td colspan="6" class="py-6 text-center text-xs text-slate-400">Loading triage queue...</td></tr></tbody>
 </table>
 </div>
 </div>
@@ -618,37 +529,7 @@
 <th class="py-3.5 px-6 text-right">Action</th>
 </tr>
 </thead>
-<tbody class="divide-y divide-slate-100" id="closed-tickets-tbody"><tr class="hover:bg-slate-50/80 transition-colors">
-        <td class="py-4 px-6 font-mono font-bold text-slate-900 text-xs">#1004</td>
-        <td class="py-4 px-6 font-medium text-slate-800">Classroom Tech / AV</td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">High</span></td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-300">CLOSED</span></td>
-        <td class="py-4 px-6 text-right">
-          <button class="py-1.5 px-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold transition-colors cursor-pointer" onclick="openTicketDetail(1004, 'closed')">
-            View Details
-          </button>
-        </td>
-      </tr><tr class="hover:bg-slate-50/80 transition-colors">
-        <td class="py-4 px-6 font-mono font-bold text-slate-900 text-xs">#1008</td>
-        <td class="py-4 px-6 font-medium text-slate-800">Account Access</td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Medium</span></td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-300">CLOSED</span></td>
-        <td class="py-4 px-6 text-right">
-          <button class="py-1.5 px-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold transition-colors cursor-pointer" onclick="openTicketDetail(1008, 'closed')">
-            View Details
-          </button>
-        </td>
-      </tr><tr class="hover:bg-slate-50/80 transition-colors">
-        <td class="py-4 px-6 font-mono font-bold text-slate-900 text-xs">#1001</td>
-        <td class="py-4 px-6 font-medium text-slate-800">Hardware / Peripherals</td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Low</span></td>
-        <td class="py-4 px-6"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-slate-100 text-slate-700 border border-slate-300">CLOSED</span></td>
-        <td class="py-4 px-6 text-right">
-          <button class="py-1.5 px-3 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold transition-colors cursor-pointer" onclick="openTicketDetail(1001, 'closed')">
-            View Details
-          </button>
-        </td>
-      </tr></tbody>
+<tbody class="divide-y divide-slate-100" id="closed-tickets-tbody"><tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">Loading closed archive...</td></tr></tbody>
 </table>
 </div>
 </div>
@@ -677,19 +558,19 @@
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-3 border-y border-slate-100 text-xs">
 <div>
 <span class="text-slate-500 block">Submitted By:</span>
-<span class="font-semibold text-slate-800" id="detail-requester">Dr. Elena Martinez (ID: 8831092)</span>
+<span class="font-semibold text-slate-800" id="detail-requester">Loading...</span>
 </div>
 <div>
 <span class="text-slate-500 block">Category:</span>
-<span class="font-semibold text-slate-800" id="detail-category">Classroom Tech / AV</span>
+<span class="font-semibold text-slate-800" id="detail-category">-</span>
 </div>
 <div>
 <span class="text-slate-500 block">Priority:</span>
-<span class="font-semibold text-slate-800" id="detail-priority-text">High</span>
+<span class="font-semibold text-slate-800" id="detail-priority-text">-</span>
 </div>
 <div>
 <span class="text-slate-500 block">Assigned Staff:</span>
-<span class="font-semibold text-blue-700" id="detail-assigned-tech">Luke Levesque</span>
+<span class="font-semibold text-blue-700" id="detail-assigned-tech">Unassigned</span>
 </div>
 </div>
 <!-- Issue Description -->
@@ -769,43 +650,43 @@
 <div class="h-28 bg-[#1e3a8a] relative p-6 flex items-end justify-between">
 <div class="absolute -bottom-10 left-6">
 <div class="w-20 h-20 rounded-full bg-white p-1 shadow-md border border-slate-200/80">
-<div class="w-full h-full rounded-full bg-blue-100 border border-blue-200 flex items-center justify-center text-blue-900 text-xl font-bold tracking-tight shadow-inner" id="profile-card-avatar">EM</div>
+<div class="w-full h-full rounded-full bg-blue-100 border border-blue-200 flex items-center justify-center text-blue-900 text-xl font-bold tracking-tight shadow-inner" id="profile-card-avatar">--</div>
 </div>
 </div>
 <div class="ml-auto">
 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#1e3a8a] shadow-xs" id="profile-card-role-chip">
 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-<span id="profile-card-role-chip-text">Faculty / Instructor</span>
+<span id="profile-card-role-chip-text">Account</span>
 </span>
 </div>
 </div>
 <div class="pt-14 pb-8 px-6 sm:px-8 space-y-6">
 <!-- Name & Title -->
 <div class="border-b border-slate-100 pb-5">
-<h1 class="text-2xl font-bold text-slate-900 tracking-tight" id="profile-card-name">Dr. Elena Martinez</h1>
-<p class="text-xs text-slate-500 mt-0.5" id="profile-card-subheading">University IT Services · Faculty Account</p>
+<h1 class="text-2xl font-bold text-slate-900 tracking-tight" id="profile-card-name">User Name</h1>
+<p class="text-xs text-slate-500 mt-0.5" id="profile-card-subheading">University IT Services · User Account</p>
 </div>
 <!-- Clean 2-Column Info Grid -->
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs" id="profile-info-grid">
 <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-4">
 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">Full Name</span>
-<span class="text-sm font-semibold text-slate-900" id="profile-grid-name">Dr. Elena Martinez</span>
+<span class="text-sm font-semibold text-slate-900" id="profile-grid-name">User Name</span>
 </div>
 <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-4">
-<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1" id="profile-grid-id-label">Faculty ID</span>
-<span class="text-sm font-bold font-mono text-slate-900" id="profile-grid-id-value">#8831092</span>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1" id="profile-grid-id-label">User ID</span>
+<span class="text-sm font-bold font-mono text-slate-900" id="profile-grid-id-value">#--</span>
 </div>
 <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-4">
 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1" id="profile-grid-email-label">University Email</span>
-<span class="text-sm font-medium text-slate-800 break-all" id="profile-grid-email-value">e.martinez@cs.university.edu</span>
+<span class="text-sm font-medium text-slate-800 break-all" id="profile-grid-email-value">user@university.edu</span>
 </div>
-<div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-4" id="profile-grid-dept-container">
+<div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-4 hidden" id="profile-grid-dept-container">
 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">Department</span>
-<span class="text-sm font-medium text-slate-800" id="profile-grid-dept-value">Computer Science</span>
+<span class="text-sm font-medium text-slate-800" id="profile-grid-dept-value">Academic Faculty</span>
 </div>
 <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-4">
 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">Account Type</span>
-<span class="text-sm font-semibold text-[#1e3a8a]" id="profile-grid-account-type">Faculty / Instructor</span>
+<span class="text-sm font-semibold text-[#1e3a8a]" id="profile-grid-account-type">Account</span>
 </div>
 </div>
 <!-- Account Security Section -->
@@ -861,7 +742,7 @@
 <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-2xs group-hover:scale-105 transition-transform" id="modal-demo-icon">⚡</span>
 <div>
 <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700" id="modal-demo-tag">1-Click Fast Demo</div>
-<div class="text-xs font-semibold text-slate-900" id="modal-demo-label">Demo Login: Dr. Elena Martinez (Faculty #8831092)</div>
+<div class="text-xs font-semibold text-slate-900" id="modal-demo-label">Demo Login</div>
 </div>
 </div>
 <span class="text-xs font-bold text-blue-700 group-hover:translate-x-0.5 transition-transform">Sign in →</span>
@@ -874,13 +755,13 @@
 <form class="space-y-4" id="role-auth-form" onsubmit="handleModalSubmit(event)">
 <!-- University Email -->
 <div class="space-y-1">
-<label class="block text-xs font-semibold text-slate-700" for="modal-username" id="modal-user-label">Faculty University Email</label>
-<input class="block w-full py-2.5 px-3.5 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 font-medium text-slate-900 bg-white" id="modal-username" placeholder="reese.kruschke@university.edu" required="" type="text" value="reese.kruschke@university.edu">
+<label class="block text-xs font-semibold text-slate-700" for="modal-username" id="modal-user-label">University Email</label>
+<input class="block w-full py-2.5 px-3.5 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 font-medium text-slate-900 bg-white" id="modal-username" placeholder="e.g. your.name@university.edu" required="" type="text" value="">
 </div>
-<!-- Department / ID field (Only shown for Faculty or Staff) -->
-<div class="space-y-1" id="modal-department-wrapper">
+<!-- Department / ID field (Dev Demo only) -->
+<div class="space-y-1 hidden" id="modal-department-wrapper">
 <label class="block text-xs font-semibold text-slate-700" id="modal-dept-label">Department / Faculty ID</label>
-<input class="block w-full py-2.5 px-3.5 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 font-medium text-slate-900 bg-white" id="modal-department" placeholder="Computer Science (FAC-8821)" type="text" value="Computer Science (FAC-8821)">
+<input class="block w-full py-2.5 px-3.5 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 font-medium text-slate-900 bg-white" id="modal-department" placeholder="Optional Department" type="text" value="">
 </div>
 <!-- Password -->
 <div class="space-y-1">
@@ -888,7 +769,7 @@
 <label class="block text-xs font-semibold text-slate-700" for="modal-password">Password</label>
 <a class="text-xs font-medium text-blue-600 hover:underline" href="#forgot-password" onclick="alert('Password reset instructions dispatched to your recovery campus contact.'); return false;">Forgot Password?</a>
 </div>
-<input class="block w-full py-2.5 px-3.5 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 font-medium text-slate-900 bg-white" id="modal-password" placeholder="••••••••" required="" type="password" value="campusSecure2026!">
+<input class="block w-full py-2.5 px-3.5 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 focus:border-blue-600 font-medium text-slate-900 bg-white" id="modal-password" placeholder="••••••••" required="" type="password" value="">
 </div>
 <!-- Remember Me -->
 <div class="flex items-center justify-between text-xs pt-0.5">
@@ -1084,34 +965,65 @@
     updateHeaderProfileBadges();
   }
 
+  function getInitials(displayName) {
+    if (!displayName) return '--';
+    return String(displayName)
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map(n => n[0])
+      .join('')
+      .substring(0, 2)
+      .toUpperCase() || '--';
+  }
+
+  function updateDashboardGreetings() {
+    const studentHeading = document.getElementById('student-welcome-heading');
+    const studentSub = document.getElementById('student-welcome-subheading');
+    const studentScope = document.getElementById('student-tickets-scope');
+    if (studentHeading) studentHeading.textContent = currentUser ? `Welcome back, ${currentUser.name}` : 'Welcome back';
+    if (studentSub) studentSub.textContent = currentUser ? `Student · ID: #${currentUser.userID} · ${currentUser.email}` : 'Student Account';
+    if (studentScope) studentScope.textContent = currentUser ? `Showing tickets submitted by ${currentUser.name} (ID: #${currentUser.userID})` : 'Showing your submitted tickets';
+
+    const facHeading = document.getElementById('faculty-welcome-heading');
+    const facSub = document.getElementById('faculty-welcome-subheading');
+    const facScope = document.getElementById('faculty-tickets-scope');
+    if (facHeading) facHeading.textContent = currentUser ? `Welcome, ${currentUser.name}` : 'Welcome';
+    if (facSub) facSub.textContent = currentUser ? `Faculty Member · ID: #${currentUser.userID} · ${currentUser.email}` : 'Faculty Member';
+    if (facScope) facScope.textContent = currentUser ? `Scoped strictly to ${currentUser.name} requests (ID: #${currentUser.userID})` : 'Scoped strictly to your requests';
+
+    const techHeading = document.getElementById('tech-welcome-heading');
+    const techSub = document.getElementById('tech-welcome-subheading');
+    if (techHeading) techHeading.textContent = currentUser ? `Staff Help Desk: ${currentUser.name}` : 'Staff Help Desk';
+    if (techSub) techSub.textContent = currentUser ? `Staff ID: #${currentUser.userID} · ${currentUser.email} · Priority Queue Active` : 'IT Staff · Priority Queue Active';
+  }
+
   function updateHeaderProfileBadges() {
     const avatar = document.getElementById('header-user-avatar');
     const name = document.getElementById('header-user-name');
     const role = document.getElementById('header-user-role');
 
     if (currentUser) {
-      const initials = currentUser.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-      avatar.textContent = initials;
+      avatar.textContent = getInitials(currentUser.name);
       name.textContent = currentUser.name;
       role.textContent = `${currentUser.role} (#${currentUser.userID})`;
       return;
     }
 
+    avatar.textContent = '--';
+    avatar.className = 'w-8 h-8 rounded-full bg-blue-100 border border-blue-200 flex items-center justify-center text-blue-800 text-xs font-bold cursor-pointer hover:ring-2 hover:ring-blue-400 transition-all';
     if (currentRole === 'student') {
-      avatar.textContent = 'RK';
-      avatar.className = 'w-8 h-8 rounded-full bg-blue-100 border border-blue-200 flex items-center justify-center text-blue-800 text-xs font-bold cursor-pointer hover:ring-2 hover:ring-blue-400 transition-all';
-      name.textContent = 'Reese Kruschke';
-      role.textContent = 'Student (#9021488)';
+      name.textContent = 'Student User';
+      role.textContent = 'Not signed in';
     } else if (currentRole === 'faculty') {
-      avatar.textContent = 'EM';
-      avatar.className = 'w-8 h-8 rounded-full bg-blue-100 border border-blue-200 flex items-center justify-center text-blue-800 text-xs font-bold cursor-pointer hover:ring-2 hover:ring-blue-400 transition-all';
-      name.textContent = 'Dr. Elena Martinez';
-      role.textContent = 'Faculty (#8831092)';
+      name.textContent = 'Faculty User';
+      role.textContent = 'Not signed in';
     } else if (currentRole === 'tech') {
-      avatar.textContent = 'LL';
-      avatar.className = 'w-8 h-8 rounded-full bg-blue-100 border border-blue-200 flex items-center justify-center text-blue-800 text-xs font-bold cursor-pointer hover:ring-2 hover:ring-blue-400 transition-all';
-      name.textContent = 'Luke Levesque';
-      role.textContent = 'IT Technician #4412';
+      name.textContent = 'IT Staff';
+      role.textContent = 'Not signed in';
+    } else {
+      name.textContent = 'Guest';
+      role.textContent = 'Not signed in';
     }
   }
 
@@ -1136,6 +1048,7 @@
     currentRole = 'tech';
     activeSubView = viewName;
     hideAllViews();
+    updateDashboardGreetings();
 
     if (viewName === 'dashboard') {
       document.getElementById('view-tech').classList.remove('hidden');
@@ -1158,6 +1071,7 @@
     currentRole = 'student';
     activeSubView = viewName;
     hideAllViews();
+    updateDashboardGreetings();
 
     if (viewName === 'dashboard') {
       document.getElementById('view-student').classList.remove('hidden');
@@ -1165,8 +1079,8 @@
     } else if (viewName === 'submit') {
       document.getElementById('view-submit').classList.remove('hidden');
       document.getElementById('req-ticket-id-preview').value = 'Assigned on Submit';
-      document.getElementById('req-name').value = currentUser ? currentUser.name : 'Reese Kruschke';
-      document.getElementById('req-email').value = currentUser ? currentUser.email : 'reese.kruschke@university.edu';
+      document.getElementById('req-name').value = currentUser ? currentUser.name : '';
+      document.getElementById('req-email').value = currentUser ? currentUser.email : '';
     } else if (viewName === 'profile') {
       renderProfilePage('student');
     }
@@ -1179,6 +1093,7 @@
     currentRole = 'faculty';
     activeSubView = viewName;
     hideAllViews();
+    updateDashboardGreetings();
 
     if (viewName === 'dashboard') {
       document.getElementById('view-faculty').classList.remove('hidden');
@@ -1186,8 +1101,8 @@
     } else if (viewName === 'submit') {
       document.getElementById('view-submit').classList.remove('hidden');
       document.getElementById('req-ticket-id-preview').value = 'Assigned on Submit';
-      document.getElementById('req-name').value = currentUser ? currentUser.name : 'Dr. Elena Martinez';
-      document.getElementById('req-email').value = currentUser ? currentUser.email : 'e.martinez@cs.university.edu';
+      document.getElementById('req-name').value = currentUser ? currentUser.name : '';
+      document.getElementById('req-email').value = currentUser ? currentUser.email : '';
     } else if (viewName === 'profile') {
       renderProfilePage('faculty');
     }
@@ -1220,10 +1135,10 @@
     const topBackBtn = document.getElementById('profile-top-back-btn');
     const bottomBackBtn = document.getElementById('profile-bottom-back-btn');
 
-    const dispName = currentUser ? currentUser.name : (role === 'student' ? 'Reese Kruschke' : (role === 'faculty' ? 'Dr. Elena Martinez' : 'Luke Levesque'));
-    const dispEmail = currentUser ? currentUser.email : (role === 'student' ? 'reese.kruschke@university.edu' : (role === 'faculty' ? 'e.martinez@cs.university.edu' : 'luke.levesque@university.edu'));
-    const dispId = currentUser ? `#${currentUser.userID}` : (role === 'student' ? '#9021488' : (role === 'faculty' ? '#8831092' : '#4412'));
-    const initials = dispName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+    const dispName = currentUser ? currentUser.name : 'Guest User';
+    const dispEmail = currentUser ? currentUser.email : 'Not signed in';
+    const dispId = currentUser ? `#${currentUser.userID}` : '#--';
+    const initials = getInitials(dispName);
 
     avatar.textContent = initials;
     name.textContent = dispName;
@@ -1248,8 +1163,7 @@
       roleChip.textContent = 'Faculty / Instructor';
       gridIdLabel.textContent = 'Faculty ID';
       gridEmailLabel.textContent = 'University Email';
-      gridDeptContainer.classList.remove('hidden');
-      gridDeptValue.textContent = 'Computer Science';
+      gridDeptContainer.classList.add('hidden');
       gridAccountType.textContent = 'Faculty / Instructor';
       securityMessage.textContent = 'Your account information is private. You can only access tickets and features available to your account.';
       topBackText.textContent = 'Back to Faculty Dashboard';
@@ -1791,7 +1705,7 @@
       document.getElementById('detail-requester').textContent = `${t.submittedBy ? t.submittedBy.name : 'Unknown'} (ID: ${t.submittedBy ? t.submittedBy.userID : 'N/A'})`;
       document.getElementById('detail-category').textContent = t.category;
       document.getElementById('detail-priority-text').textContent = t.priority;
-      document.getElementById('detail-assigned-tech').textContent = t.assignedTo ? t.assignedTo.name : 'Luke Levesque (Staff)';
+      document.getElementById('detail-assigned-tech').textContent = t.assignedTo ? t.assignedTo.name : 'Unassigned (Pending Queue)';
       document.getElementById('detail-ticket-body').innerHTML = `<p class="whitespace-pre-line">${escapeHtml(t.description)}</p>`;
 
       const priBadge = document.getElementById('detail-priority-badge');
@@ -1895,7 +1809,7 @@
     const submitText = document.getElementById('modal-submit-text');
     const demoLabel = document.getElementById('modal-demo-label');
 
-    password.value = 'campusSecure2026!';
+    password.value = demoBypassEnabled ? 'campusSecure2026!' : '';
 
     if (role === 'student') {
       pill.textContent = 'Student Account';
@@ -1935,6 +1849,9 @@
     if (!demoBypassEnabled) {
       password.value = '';
       username.value = '';
+      deptWrapper.classList.add('hidden');
+      const deptInput = document.getElementById('modal-department');
+      if (deptInput) deptInput.value = '';
       if (role === 'student') {
         username.placeholder = 'e.g. your.name@university.edu';
       } else if (role === 'faculty') {
