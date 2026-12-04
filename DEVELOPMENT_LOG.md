@@ -196,3 +196,19 @@ This log documents verified development milestones derived from the Git history 
   4. `DEVELOPMENT_LOG.md`.
   *(Note: Complete application source tree in submission ZIP is optional unless explicitly required by the professor).*
 * **Next Steps:** Verify GitHub collaborator invitation acceptance with active team members, conduct final team PRD sign-off, and rehearse the final live classroom demonstration.
+
+---
+
+## 6. Final Cloud Deployment Update (Render Docker Service)
+
+* **Deployment Date:** December 4, 2026
+* **Hosting Platform:** Render (Free Tier via Multi-Stage Docker)
+* **Live URL:** [https://cst-250helpdesksystem.onrender.com/](https://cst-250helpdesksystem.onrender.com/)
+* **Deployment Branch:** `deployment/render` (original `main` branch remains unchanged at `23b278c`)
+* **Latest Deployed Application Commit:** `43a4448`
+
+### Summary of Cloud Deployment & Final Verification
+* **Containerized Cloud Deployment:** Built and deployed from the `deployment/render` branch using `HelpDesk/Dockerfile` and the hardened `render` Spring Boot profile (`36379a8`), with dynamic user dashboard names and profile information corrected in `43a4448`.
+* **Automated Test Suite:** **33 automated tests passed** with **0 failures**, **0 errors**, and **0 skipped** across `HelpDeskApplicationTests` (7 tests), `SecurityAndRenderProfileTests` (19 tests), and `RenderContextProfileTest` (7 tests).
+* **Live Browser Verification:** All three user dashboards (Student, Faculty, and IT Staff) were manually verified on [https://cst-250helpdesksystem.onrender.com/](https://cst-250helpdesksystem.onrender.com/), confirming end-to-end ticket submission, priority queue processing, ticket closure with resolution notes, and Closed Tickets Archive display.
+* **Temporary In-Memory Storage:** The hosted Render deployment runs on a temporary in-memory H2 database (`jdbc:h2:mem:helpdesk_render`) that resets upon application restart or instance spin-down, while the original `main` branch and local persistent H2 setup remain untouched.

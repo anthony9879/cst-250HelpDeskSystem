@@ -121,3 +121,15 @@ This document tracks all completed project requirements and remaining submission
   5. Technician closing a ticket with resolution notes ("Confirm & Mark CLOSED") and reviewing the Closed Archive ("📁 View Closed Archive").
   6. Server restart demonstrating persistent state in H2.
 - [x] **Current Codebase Status:** Successfully merged into `main`, fresh-clone verified on development MacBook, executable permissions corrected to mode `100755` on `HelpDesk/mvnw`, and functionally validated.
+
+---
+
+## 8. Final Cloud Deployment Update (`[x]` Completed — Dec 4, 2026)
+
+- [x] **Deployment Date & Platform:** Successfully deployed on **December 4, 2026** to the **Render free tier** using the multi-stage **Docker** configuration (`HelpDesk/Dockerfile`).
+- [x] **Live Cloud URL:** [https://cst-250helpdesksystem.onrender.com/](https://cst-250helpdesksystem.onrender.com/)
+- [x] **Deployment Branch & Commit:** Deployed from the dedicated **`deployment/render`** branch at latest application commit **`43a4448`** (following security hardening in `36379a8`); the finalized **`main`** branch remains unchanged at `23b278c`.
+- [x] **Dynamic UI & Profile Corrections:** Replaced static dashboard headings and profile labels so authenticated users' actual names, IDs, and account details render dynamically across Student, Faculty, and IT Staff views.
+- [x] **Automated Test Verification:** **33 / 33 automated tests passed** (`0 failures`, `0 errors`, `0 skipped`) covering core domain algorithms (`HelpDeskApplicationTests`), API security & authorization (`SecurityAndRenderProfileTests`), and Render cloud profile checks (`RenderContextProfileTest`).
+- [x] **Live Manual Browser Verification:** Manually verified all three user dashboards (Student, Faculty, and IT Staff) along with ticket submission, priority queue processing, ticket closure with mandatory resolution notes, and the Closed Tickets Archive on the hosted Render service.
+- [x] **Ephemeral Cloud Storage Behavior:** Configured Render (`render` profile) with a temporary in-memory H2 database that automatically resets and re-seeds demonstration data whenever the hosted application restarts or spins down.
